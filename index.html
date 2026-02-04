@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Achraf 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.screen.active {
+    display: flex;
+    animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.card {
+    background: white;
+    border-radius: 30px;
+    padding: 35px;
+    max-width: 360px;
+    box-shadow: 0 15px 30px rgba(255, 105, 180, 0.3);
+    border: 4px dashed #ff9acb;
+}
+
+h1 {
+    color: #ff69b4;
+}
+
+p {
+    font-size: 18px;
+    color: #555;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #ff69b4;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.game-area {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    background: #fff0f7;
+    border-radius: 25px;
+    margin: 20px auto;
+    border: 3px dotted #ff9acb;
+}
+
+.game-heart {
+    position: absolute;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.counter {
+    font-size: 17px;
+    color: #ff69b4;
+}
+
+/* Boutons fin */
+.final-buttons {
+    position: relative;
+    height: 120px;
+}
+
+.no-btn {
+    background: #ccc;
+    color: #444;
+}
+
+.yes-btn {
+    background: #ff69b4;
+    transition: transform 0.4s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ÉCRAN 1 -->
+<div class="screen active">
+    <div class="card">
+        <h1>Coucou Cariño 🎀</h1>
+        <p>J’ai un petit truc pour toi…</p>
+        <button onclick="nextScreen()">Click ici💗</button>
+    </div>
+</div>
+
+<!-- ÉCRAN 2 -->
+<div class="screen">
+    <div class="card">
+        <p>Avec toi, tout est plus doux</p>
+        <p>plus rose, plus beau 🐱💗</p>
+        <button onclick="nextScreen()">Encore</button>
+    </div>
+</div>
+
+<!-- ÉCRAN 3 -->
+<div class="screen">
+    <div class="card">
+        <p>Avant la question finale…</p>
+        <p>Mini jeu 🎮🎀</p>
+        <button onclick="nextScreen()">Jouer</button>
+    </div>
+</div>
+
+<!-- MINI JEU -->
+<div class="screen">
+    <div class="card">
+        <h1>Attrape les cœurs 💗</h1>
+        <p>Attrape 5 cœurs</p>
+        <div class="game-area" id="gameArea"></div>
+        <div class="counter">💗 <span id="score">0</span> / 5</div>
+    </div>
+</div>
+
+<!-- QUESTION FINALE -->
+<div class="screen">
+    <div class="card">
+        <h1>Question très sérieuse 💖</h1>
+        <p>Tu veux être mon Valentin ? 🐱🎀</p>
+
+        <div class="final-buttons">
+            <button class="yes-btn" id="yesBtn">OUI 💗</button>
+            <button class="no-btn" id="noBtn">Non 😐</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const screens = document.querySelectorAll(".screen");
+let index = 0;
+
+function nextScreen() {
+    screens[index].classList.remove("active");
+    index++;
+    screens[index].classList.add("active");
+    if (index === 3) startGame();
+}
+
+/* MINI JEU */
+let score = 0;
+const scoreEl = document.getElementById("score");
+const gameArea = document.getElementById("gameArea");
+
+function startGame() {
+    score = 0;
+    scoreEl.textContent = score;
+
+    const interval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "game-heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 220 + "px";
+        heart.style.top = Math.random() * 220 + "px";
+
+        heart.onclick = () => {
+            heart.remove();
+            score++;
+            scoreEl.textContent = score;
+            if (score === 5) {
+                clearInterval(interval);
+                setTimeout(() => nextScreen(), 600);
+            }
+        };
+
+        gameArea.appendChild(heart);
+        setTimeout(() => heart.remove(), 1400);
+    }, 600);
+}
+
+/* BOUTONS OUI / NON */
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+let scale = 1;
+
+noBtn.addEventListener("click", () => {
+    scale += 0.4;
+    yesBtn.style.transform = `scale(${scale})`;
+});
+
+yesBtn.addEventListener("click", () => {
+    alert("YAAAAY 💖🐱 Joyeuse Saint-Valentin 🎀");
+});
+</script>
+
+</body>
+</html>
